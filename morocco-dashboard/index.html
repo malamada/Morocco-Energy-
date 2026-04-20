@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morocco Energy & Imports Dashboard</title>
+  <meta name="description" content="Comprehensive data dashboard tracking Morocco's energy sector, imports, subsidies, and economic indicators." />
+  <meta name="keywords" content="Morocco energy, imports, subsidies, dashboard, economic data, propane, butane, wheat, sugar" />
+  <meta name="author" content="Morocco Data Observatory" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Morocco Energy & Imports Dashboard" />
+  <meta property="og:description" content="Professional data dashboard for Morocco's energy, imports, and government spending." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://your-domain.com/" />
+  <meta property="og:image" content="assets/images/og-cover.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/icons/favicon.ico" type="image/x-icon" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-home">
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-star">✦</span>
+        <span class="logo-text">المملكة المغربية<br><em>Morocco Observatory</em></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="data.html" class="nav-link">Data</a>
+        <a href="about.html" class="nav-link">About</a>
+      </nav>
+      <div class="nav-controls">
+        <!-- Language Switcher -->
+        <div class="lang-switcher" id="langSwitcher">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="fr">FR</button>
+          <button class="lang-btn" data-lang="ar">AR</button>
+        </div>
+        <!-- Dark Mode Toggle -->
+        <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode">
+          <span class="toggle-icon">◐</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-geo geo-1"></div>
+      <div class="hero-geo geo-2"></div>
+      <div class="hero-geo geo-3"></div>
+    </div>
+    <div class="hero-content">
+      <span class="hero-badge scroll-reveal">✦ National Data Observatory</span>
+      <h1 class="hero-title scroll-reveal">
+        Morocco<br>
+        <span class="title-accent">Energy &amp; Imports</span><br>
+        Dashboard
+      </h1>
+      <p class="hero-subtitle scroll-reveal">
+        Real-time tracking of Morocco's energy sector, commodity imports, government subsidies,
+        and strategic economic indicators — open, transparent, and data-driven.
+      </p>
+      <div class="hero-ctas scroll-reveal">
+        <a href="dashboard.html" class="btn btn-primary">View Dashboard →</a>
+        <a href="data.html" class="btn btn-outline">Explore Data</a>
+      </div>
+      <div class="hero-stats scroll-reveal">
+        <div class="hstat">
+          <span class="hstat-num">24+</span>
+          <span class="hstat-label">Data Modules</span>
+        </div>
+        <div class="hstat-divider"></div>
+        <div class="hstat">
+          <span class="hstat-num">12</span>
+          <span class="hstat-label">Energy Sources</span>
+        </div>
+        <div class="hstat-divider"></div>
+        <div class="hstat">
+          <span class="hstat-num">2010–2024</span>
+          <span class="hstat-label">Historical Range</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ===== SECTOR CARDS ===== -->
+  <section class="sectors section-pad">
+    <div class="container">
+      <div class="section-header scroll-reveal">
+        <span class="section-tag">Coverage</span>
+        <h2 class="section-title">Three Core Domains</h2>
+        <p class="section-desc">Comprehensive monitoring across Morocco's most critical economic sectors</p>
+      </div>
+      <div class="sector-grid">
+        <a href="dashboard.html#energy" class="sector-card scroll-reveal">
+          <div class="sc-icon">⚡</div>
+          <h3 class="sc-title">Energy Sector</h3>
+          <p class="sc-desc">Propane, butane, natural gas, diesel, gasoline, LPG, coal, electricity, renewables, solar, wind, hydro — prices, volumes, subsidies.</p>
+          <ul class="sc-list">
+            <li>Fuel Prices & Trends</li>
+            <li>Renewable Growth</li>
+            <li>Strategic Reserves</li>
+            <li>Import Dependency</li>
+          </ul>
+          <span class="sc-arrow">→</span>
+        </a>
+        <a href="dashboard.html#imports" class="sector-card scroll-reveal">
+          <div class="sc-icon">🌾</div>
+          <h3 class="sc-title">National Imports</h3>
+          <p class="sc-desc">Wheat, sugar, corn, barley, cotton, oils, fertilizers, steel, wood, and all major raw material import flows by volume and value.</p>
+          <ul class="sc-list">
+            <li>Commodity Volumes</li>
+            <li>Supplier Countries</li>
+            <li>Annual Totals</li>
+            <li>Agricultural vs Industrial</li>
+          </ul>
+          <span class="sc-arrow">→</span>
+        </a>
+        <a href="dashboard.html#subsidies" class="sector-card scroll-reveal">
+          <div class="sc-icon">🏛️</div>
+          <h3 class="sc-title">Subsidies & Spending</h3>
+          <p class="sc-desc">Compensation fund, energy support, food subsidies, import assistance, and annual government budget allocations with trend analysis.</p>
+          <ul class="sc-list">
+            <li>Caisse de Compensation</li>
+            <li>Energy Subsidies</li>
+            <li>Food Support</li>
+            <li>Budget Trends</li>
+          </ul>
+          <span class="sc-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LIVE INDICATORS ===== -->
+  <section class="indicators section-pad bg-tinted">
+    <div class="container">
+      <div class="section-header scroll-reveal">
+        <span class="section-tag">Key Indicators</span>
+        <h2 class="section-title">Latest Figures</h2>
+      </div>
+      <div class="indicator-grid">
+        <div class="ind-card scroll-reveal">
+          <span class="ind-icon">🛢️</span>
+          <span class="ind-label">Butane Price / Cylinder</span>
+          <span class="ind-value">50 MAD</span>
+          <span class="ind-change positive">↑ Subsidized</span>
+        </div>
+        <div class="ind-card scroll-reveal">
+          <span class="ind-icon">⛽</span>
+          <span class="ind-label">Gasoil Price / Liter</span>
+          <span class="ind-value">13.8 MAD</span>
+          <span class="ind-change negative">↑ +4.2%</span>
+        </div>
+        <div class="ind-card scroll-reveal">
+          <span class="ind-icon">🌾</span>
+          <span class="ind-label">Wheat Imports 2024</span>
+          <span class="ind-value">4.2 MT</span>
+          <span class="ind-change negative">↑ +8%</span>
+        </div>
+        <div class="ind-card scroll-reveal">
+          <span class="ind-icon">☀️</span>
+          <span class="ind-label">Solar Capacity</span>
+          <span class="ind-value">1,002 MW</span>
+          <span class="ind-change positive">↑ +18%</span>
+        </div>
+        <div class="ind-card scroll-reveal">
+          <span class="ind-icon">🏛️</span>
+          <span class="ind-label">Compensation Fund 2024</span>
+          <span class="ind-value">17.8B MAD</span>
+          <span class="ind-change negative">↓ -12%</span>
+        </div>
+        <div class="ind-card scroll-reveal">
+          <span class="ind-icon">🔋</span>
+          <span class="ind-label">Renewable Share</span>
+          <span class="ind-value">38%</span>
+          <span class="ind-change positive">↑ Target: 52%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="features section-pad">
+    <div class="container">
+      <div class="features-inner">
+        <div class="features-text scroll-reveal">
+          <span class="section-tag">Platform Features</span>
+          <h2 class="section-title">Built for Analysts,<br>Accessible to All</h2>
+          <p class="section-desc">Designed to make complex economic data clear, downloadable, and actionable for researchers, policymakers, and the public.</p>
+          <ul class="feature-list">
+            <li class="feat-item">
+              <span class="feat-icon">📊</span>
+              <div>
+                <strong>Interactive Charts</strong>
+                <p>Chart.js visualizations with zoom, export, and animation support</p>
+              </div>
+            </li>
+            <li class="feat-item">
+              <span class="feat-icon">🔍</span>
+              <div>
+                <strong>Searchable Data Tables</strong>
+                <p>Filter by year, category, country, and value across all datasets</p>
+              </div>
+            </li>
+            <li class="feat-item">
+              <span class="feat-icon">📥</span>
+              <div>
+                <strong>Export & Download</strong>
+                <p>Download any dataset as CSV or export any chart as PNG</p>
+              </div>
+            </li>
+            <li class="feat-item">
+              <span class="feat-icon">🌐</span>
+              <div>
+                <strong>Multi-Language</strong>
+                <p>Available in English, French, and Arabic with RTL support</p>
+              </div>
+            </li>
+          </ul>
+          <a href="dashboard.html" class="btn btn-primary">Open Dashboard →</a>
+        </div>
+        <div class="features-visual scroll-reveal">
+          <div class="visual-card">
+            <div class="vc-header">
+              <span class="vc-dot red"></span><span class="vc-dot amber"></span><span class="vc-dot green"></span>
+              <span class="vc-title">Energy Mix 2024</span>
+            </div>
+            <div class="mini-bars">
+              <div class="mbar"><span>Solar</span><div class="mbar-track"><div class="mbar-fill" style="width:28%;background:var(--gold)"></div></div><em>28%</em></div>
+              <div class="mbar"><span>Wind</span><div class="mbar-track"><div class="mbar-fill" style="width:22%;background:var(--green)"></div></div><em>22%</em></div>
+              <div class="mbar"><span>Hydro</span><div class="mbar-track"><div class="mbar-fill" style="width:8%;background:#5bb8a0"></div></div><em>8%</em></div>
+              <div class="mbar"><span>Coal</span><div class="mbar-track"><div class="mbar-fill" style="width:24%;background:#888"></div></div><em>24%</em></div>
+              <div class="mbar"><span>Gas</span><div class="mbar-track"><div class="mbar-fill" style="width:12%;background:#c07a3a"></div></div><em>12%</em></div>
+              <div class="mbar"><span>Other</span><div class="mbar-track"><div class="mbar-fill" style="width:6%;background:#aaa"></div></div><em>6%</em></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="logo-star">✦</span>
+          <span class="logo-text">Morocco Observatory</span>
+          <p>Open data platform tracking Morocco's energy, imports, and economic indicators since 2023.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigation</h4>
+          <a href="index.html">Home</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="data.html">Data</a>
+          <a href="about.html">About</a>
+        </div>
+        <div class="footer-links">
+          <h4>Data Sources</h4>
+          <a href="https://www.worldbank.org" target="_blank">World Bank</a>
+          <a href="https://www.imf.org" target="_blank">IMF</a>
+          <a href="https://comtradeplus.un.org" target="_blank">UN Comtrade</a>
+          <a href="https://www.mem.gov.ma" target="_blank">Ministère Énergie</a>
+        </div>
+        <div class="footer-links">
+          <h4>Export</h4>
+          <a href="data.html">Download CSV</a>
+          <a href="dashboard.html">Export Charts</a>
+          <a href="about.html">Methodology</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Morocco Energy & Imports Observatory. Data for public use. Not official government data.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

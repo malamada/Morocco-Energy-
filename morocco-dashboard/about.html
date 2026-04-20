@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Morocco Energy & Imports Dashboard</title>
+  <meta name="description" content="About the Morocco Energy & Imports Observatory — sources, methodology, and project purpose." />
+
+  <link rel="icon" href="assets/icons/favicon.ico" type="image/x-icon" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-about">
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-star">✦</span>
+        <span class="logo-text">المملكة المغربية<br><em>Morocco Observatory</em></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="data.html" class="nav-link">Data</a>
+        <a href="about.html" class="nav-link active">About</a>
+      </nav>
+      <div class="nav-controls">
+        <div class="lang-switcher" id="langSwitcher">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="fr">FR</button>
+          <button class="lang-btn" data-lang="ar">AR</button>
+        </div>
+        <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode">
+          <span class="toggle-icon">◐</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== PAGE HERO ===== -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-tag">About This Project</span>
+      <h1 class="page-hero-title">Morocco Energy &amp;<br>Imports Observatory</h1>
+      <p class="page-hero-desc">An open-data platform making Morocco's most critical economic indicators accessible, transparent, and actionable.</p>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT CONTENT ===== -->
+  <main class="about-main">
+    <div class="container">
+
+      <!-- Mission -->
+      <section class="about-section scroll-reveal">
+        <div class="about-block">
+          <span class="about-number">01</span>
+          <div class="about-content">
+            <h2>Project Purpose</h2>
+            <p>The Morocco Energy & Imports Observatory was created to provide citizens, researchers, policymakers, and businesses with a single, authoritative reference point for Morocco's energy consumption, import flows, and government spending on subsidies.</p>
+            <p>Morocco is one of the most energy-import-dependent countries in the MENA region, with over 90% of its primary energy needs historically met through imports. At the same time, the kingdom is pursuing an ambitious renewable energy transition targeting 52% renewables by 2030. Understanding these dynamics requires clear, accessible, and regularly updated data.</p>
+            <p>This platform bridges the gap between raw government reports and public understanding by presenting data in visual, downloadable, and multi-language formats.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Data Sources -->
+      <section class="about-section scroll-reveal">
+        <div class="about-block">
+          <span class="about-number">02</span>
+          <div class="about-content">
+            <h2>Data Sources</h2>
+            <p>All data is sourced from official, internationally recognized institutions. Below are the primary sources used:</p>
+            <div class="sources-grid">
+              <div class="source-card">
+                <h4>🏛️ Moroccan Government</h4>
+                <ul>
+                  <li><strong>Ministère de l'Énergie et des Mines (MEM)</strong> — fuel prices, energy production, renewables data</li>
+                  <li><strong>Caisse de Compensation</strong> — subsidy disbursement records</li>
+                  <li><strong>Office des Changes</strong> — import values and trade balances</li>
+                  <li><strong>HCP (Haut-Commissariat au Plan)</strong> — national accounts, consumption statistics</li>
+                  <li><strong>ONEE</strong> — electricity production and distribution data</li>
+                  <li><strong>MASEN</strong> — renewable energy capacity and projects</li>
+                </ul>
+              </div>
+              <div class="source-card">
+                <h4>🌐 International Institutions</h4>
+                <ul>
+                  <li><strong>World Bank Open Data</strong> — GDP, energy indicators, development metrics</li>
+                  <li><strong>IMF Data Portal</strong> — fiscal and budget data, subsidies as % of GDP</li>
+                  <li><strong>UN Comtrade</strong> — international trade flows by commodity and country</li>
+                  <li><strong>IEA (International Energy Agency)</strong> — energy balances and statistics</li>
+                  <li><strong>FAO</strong> — food commodity import volumes</li>
+                  <li><strong>OPEC / EIA</strong> — global oil and gas price benchmarks</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Methodology -->
+      <section class="about-section scroll-reveal">
+        <div class="about-block">
+          <span class="about-number">03</span>
+          <div class="about-content">
+            <h2>Methodology</h2>
+            <p>Data collection and processing follows a structured methodology to ensure accuracy and consistency:</p>
+            <div class="method-steps">
+              <div class="method-step">
+                <span class="step-num">1</span>
+                <div>
+                  <h4>Collection</h4>
+                  <p>Primary data is collected from official government publications, World Bank API, IMF API, and UN Comtrade API on a monthly or quarterly basis. Where APIs are unavailable, data is extracted from official PDF reports.</p>
+                </div>
+              </div>
+              <div class="method-step">
+                <span class="step-num">2</span>
+                <div>
+                  <h4>Standardization</h4>
+                  <p>All monetary values are expressed in Moroccan Dirhams (MAD). Where source data is in USD or EUR, conversion uses the Bank Al-Maghrib annual average exchange rate. Volumes use standard metric units (tonnes, MW, GWh).</p>
+                </div>
+              </div>
+              <div class="method-step">
+                <span class="step-num">3</span>
+                <div>
+                  <h4>Validation</h4>
+                  <p>Data points are cross-referenced between at least two independent sources where possible. Significant discrepancies are flagged and the more authoritative source is preferred. Time series continuity is verified.</p>
+                </div>
+              </div>
+              <div class="method-step">
+                <span class="step-num">4</span>
+                <div>
+                  <h4>Publication</h4>
+                  <p>Validated data is published in <code>js/data.js</code> as structured JSON objects. Charts and tables are generated dynamically from this single source of truth, ensuring consistency across all pages.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- API Integration -->
+      <section class="about-section scroll-reveal">
+        <div class="about-block">
+          <span class="about-number">04</span>
+          <div class="about-content">
+            <h2>API Integration</h2>
+            <p>The platform is designed to support live API integration. The file <code>js/api.js</code> contains ready-to-use async fetch functions for:</p>
+            <div class="api-list">
+              <div class="api-item">
+                <code>fetchWorldBankData(indicator, country)</code>
+                <p>Fetches World Bank development indicators. Example: <em>EG.USE.PCAP.KG.OE</em> for energy use per capita.</p>
+              </div>
+              <div class="api-item">
+                <code>fetchIMFData(datasetId, params)</code>
+                <p>Fetches IMF fiscal and economic data via the Data API.</p>
+              </div>
+              <div class="api-item">
+                <code>fetchUNComtrade(reporterCode, year)</code>
+                <p>Fetches Morocco import/export data by HS commodity code.</p>
+              </div>
+              <div class="api-item">
+                <code>fetchEIAData(seriesId, apiKey)</code>
+                <p>Fetches U.S. EIA energy price data as international benchmarks.</p>
+              </div>
+              <div class="api-item">
+                <code>fetchMoroccoOpenData(endpoint)</code>
+                <p>Placeholder for Morocco's national open data portal (data.gov.ma).</p>
+              </div>
+            </div>
+            <p>To activate live data, add your API keys to <code>js/api.js</code> and call the corresponding functions from <code>js/data.js</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Limitations -->
+      <section class="about-section scroll-reveal">
+        <div class="about-block">
+          <span class="about-number">05</span>
+          <div class="about-content">
+            <h2>Limitations & Disclaimer</h2>
+            <div class="disclaimer-box">
+              <p><strong>⚠️ This is not official government data.</strong> This platform is an independent data observatory. While every effort is made to ensure accuracy, the data presented here should not be used as the sole source for official decision-making.</p>
+              <ul>
+                <li>Some historical data points may be estimates based on trends where exact official figures are unavailable.</li>
+                <li>Subsidy data reflects published reports from the Caisse de Compensation; actual disbursements may differ.</li>
+                <li>Import volumes are based on UN Comtrade and Office des Changes declarations; informal trade is not captured.</li>
+                <li>Renewable energy capacity figures reflect installed capacity, not actual generation output.</li>
+                <li>Data is updated monthly or quarterly; there may be a lag of 1–3 months from official publication.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How to Update -->
+      <section class="about-section scroll-reveal">
+        <div class="about-block">
+          <span class="about-number">06</span>
+          <div class="about-content">
+            <h2>How to Update Data Monthly</h2>
+            <p>Updating this dashboard requires only editing one file: <code>js/data.js</code>.</p>
+            <div class="update-steps">
+              <ol>
+                <li>Open <code>js/data.js</code> in any text editor.</li>
+                <li>Find the relevant dataset array (e.g., <code>MOROCCO_DATA.fuelPrices</code>).</li>
+                <li>Add the new year's data point to the end of the array — following the same format as existing entries.</li>
+                <li>Update the <code>lastUpdated</code> field at the top of the file.</li>
+                <li>Save the file and push to GitHub. GitHub Pages will update automatically within minutes.</li>
+              </ol>
+            </div>
+            <p>If using live APIs, data updates automatically every time a user loads the page.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="logo-star">✦</span>
+          <span class="logo-text">Morocco Observatory</span>
+          <p>Open data platform for Morocco's energy and economic data.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigation</h4>
+          <a href="index.html">Home</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="data.html">Data</a>
+          <a href="about.html">About</a>
+        </div>
+        <div class="footer-links">
+          <h4>Data Sources</h4>
+          <a href="https://www.worldbank.org" target="_blank">World Bank</a>
+          <a href="https://www.imf.org" target="_blank">IMF</a>
+          <a href="https://comtradeplus.un.org" target="_blank">UN Comtrade</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Morocco Energy & Imports Observatory. Data for public use. Not official government data.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Morocco Energy & Imports</title>
+  <meta name="description" content="Interactive charts and visualizations for Morocco's energy, imports, and subsidies data." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Dashboard — Morocco Energy & Imports" />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/icons/favicon.ico" type="image/x-icon" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-dashboard">
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-star">✦</span>
+        <span class="logo-text">المملكة المغربية<br><em>Morocco Observatory</em></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="dashboard.html" class="nav-link active">Dashboard</a>
+        <a href="data.html" class="nav-link">Data</a>
+        <a href="about.html" class="nav-link">About</a>
+      </nav>
+      <div class="nav-controls">
+        <div class="lang-switcher" id="langSwitcher">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="fr">FR</button>
+          <button class="lang-btn" data-lang="ar">AR</button>
+        </div>
+        <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode">
+          <span class="toggle-icon">◐</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== LOADING SPINNER ===== -->
+  <div class="spinner-overlay" id="spinnerOverlay">
+    <div class="spinner">
+      <div class="spinner-ring"></div>
+      <span class="spinner-text">Loading data…</span>
+    </div>
+  </div>
+
+  <!-- ===== PAGE HEADER ===== -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-tag">Live Dashboard</span>
+      <h1 class="page-hero-title">Morocco Economic Dashboard</h1>
+      <p class="page-hero-desc">Energy, imports, and subsidies — visualized across 14 years of data (2010–2024)</p>
+      <div class="dash-controls">
+        <select class="dash-select" id="yearFilter">
+          <option value="all">All Years</option>
+          <option value="2024" selected>2024</option>
+          <option value="2023">2023</option>
+          <option value="2022">2022</option>
+          <option value="2021">2021</option>
+          <option value="2020">2020</option>
+        </select>
+        <button class="btn btn-outline btn-sm" id="exportAllCSV">⬇ Export All CSV</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DASHBOARD MAIN ===== -->
+  <main class="dash-main">
+    <div class="container">
+
+      <!-- SECTION TABS -->
+      <div class="dash-tabs" role="tablist">
+        <button class="dash-tab active" data-target="energy" role="tab">⚡ Energy</button>
+        <button class="dash-tab" data-target="imports" role="tab">🌾 Imports</button>
+        <button class="dash-tab" data-target="subsidies" role="tab">🏛️ Subsidies</button>
+      </div>
+
+      <!-- ===== ENERGY SECTION ===== -->
+      <section id="energy" class="dash-section active">
+        <div class="section-header scroll-reveal">
+          <span class="section-tag">Energy Sector</span>
+          <h2 class="section-title">Energy Data Overview</h2>
+        </div>
+
+        <!-- KPI Row -->
+        <div class="kpi-row">
+          <div class="kpi-card scroll-reveal">
+            <span class="kpi-icon">🛢️</span>
+            <span class="kpi-label">Butane Price</span>
+            <span class="kpi-value">50 MAD</span>
+            <span class="kpi-sub">per 12kg cylinder</span>
+          </div>
+          <div class="kpi-card scroll-reveal">
+            <span class="kpi-icon">⛽</span>
+            <span class="kpi-label">Gasoil Price</span>
+            <span class="kpi-value">13.85 MAD</span>
+            <span class="kpi-sub">per liter · 2024</span>
+          </div>
+          <div class="kpi-card scroll-reveal">
+            <span class="kpi-icon">🔆</span>
+            <span class="kpi-label">Solar Capacity</span>
+            <span class="kpi-value">1,002 MW</span>
+            <span class="kpi-sub">installed · 2024</span>
+          </div>
+          <div class="kpi-card scroll-reveal">
+            <span class="kpi-icon">💨</span>
+            <span class="kpi-label">Wind Capacity</span>
+            <span class="kpi-value">1,437 MW</span>
+            <span class="kpi-sub">installed · 2024</span>
+          </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="charts-grid">
+
+          <!-- Chart 1: Fuel Prices -->
+          <div class="chart-card scroll-reveal" id="fuelPricesCard">
+            <div class="cc-header">
+              <div>
+                <h3 class="cc-title">Fuel Prices per Liter (MAD)</h3>
+                <p class="cc-sub">Gasoil, Gasoline, and Fuel Oil — 2015–2024</p>
+              </div>
+              <div class="cc-actions">
+                <button class="cc-btn" onclick="exportChart('fuelPricesChart', 'fuel-prices')">PNG</button>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="fuelPricesChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 2: Energy Mix Donut -->
+          <div class="chart-card scroll-reveal" id="energyMixCard">
+            <div class="cc-header">
+              <div>
+                <h3 class="cc-title">Energy Mix 2024</h3>
+                <p class="cc-sub">Share of electricity generation by source</p>
+              </div>
+              <div class="cc-actions">
+                <button class="cc-btn" onclick="exportChart('energyMixChart', 'energy-mix')">PNG</button>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="energyMixChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 3: Renewable Growth -->
+          <div class="chart-card scroll-reveal wide" id="renewableCard">
+            <div class="cc-header">
+              <div>
+                <h3 class="cc-title">Renewable Energy Capacity Growth (MW)</h3>
+                <p class="cc-sub">Solar, Wind, and Hydro installed capacity 2010–2024</p>
+              </div>
+              <div class="cc-actions">
+                <button class="cc-btn" onclick="exportChart('renewableChart', 'renewable-growth')">PNG</button>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="renewableChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 4: LPG/Propane/Butane Consumption -->
+          <div class="chart-card scroll-reveal">
+            <div class="cc-header">
+              <div>
+                <h3 class="cc-title">LPG Consumption ('000 Tonnes)</h3>
+                <p class="cc-sub">Butane + Propane — 2015–2024</p>
+              </div>
+              <div class="cc-actions">
+                <button class="cc-btn" onclick="exportChart('lpgChart', 'lpg-consumption')">PNG</button>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="lpgChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 5: Energy Imports -->
+          <div class="chart-card scroll-reveal">
+            <div class="cc-header">
+              <div>
+                <h3 class="cc-title">Energy Imports Bill (BNAD)</h3>
+                <p class="cc-sub">Annual cost of energy imports in billion MAD</p>
+              </div>
+              <div class="cc-actions">
+                <button class="cc-btn" onclick="exportChart('energyImportsChart', 'energy-imports')">PNG</button>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="energyImportsChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 6: Electricity Consumption -->
+          <div class="chart-card scroll-reveal wide">
+            <div class="cc-header">
+              <div>
+                <h3 class="cc-title">Monthly Electricity Consumption (GWh)</h3>
+                <p class="cc-sub">National consumption by month — 2024</p>
+              </div>
+              <div class="cc-actions">
+                <button class="cc-btn" onclick="exportChart('electricityChart', 'electricity-monthly')">PNG</button>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="electricityChart"></canvas>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===== IMPORTS SECTION ===== -->
+      <section id="imports" class="dash-section">
+        <div class="section-header scroll-reveal">
+          <span class="section-tag">National Imports</span>
+          <h2 class="section-title">Raw Materials & Commodities</h2>
+        </div>
+
+        <!-- KPI Row -->
+        <div class="kpi-row">
+          <div class="kpi-card scroll-reveal">
+            <span class="kpi-icon">🌾</span>
+            <span class="kpi-label">Wheat Imports</span>
+            <span class="kpi-value">4.2 MT</span>
+            <span class="kpi-sub">million tonnes · 2024</span>
+          </div>
+          <div class="kpi-card scroll-reveal">
+            <span class="kpi-icon">🍬</span>
+            <span class="kpi-label">Sugar Imports</span>
+            <span class="kpi-value">800 KT</span>
+            <span class="kpi-sub">thousand tonnes · 2024</span>
+          </div>
+          <div class="kpi-card scroll-reveal">
+            <span class="kpi-icon">🌽</span>
+            <span class="kpi-label">Corn Imports</span>
+            <span class="kpi-value">1.8 MT</span>
+            <span class="kpi-sub">million tonnes · 2024</span>
+          </div>
+          <div class="kpi-card scroll-reveal">
+            <span class="kpi-icon">🏗️</span>
+            <span class="kpi-label">Steel Imports</span>
+            <span class="kpi-value">2.1 MT</span>
+            <span class="kpi-sub">million tonnes · 2024</span>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+
+          <!-- Chart: Food Imports -->
+          <div class="chart-card scroll-reveal wide">
+            <div class="cc-header">
+              <div>
+                <h3 class="cc-title">Food Commodity Imports (MT)</h3>
+                <p class="cc-sub">Wheat, Sugar, Corn, Barley — 2015–2024</p>
+              </div>
+              <div class="cc-actions">
+                <button class="cc-btn" onclick="exportChart('foodImportsChart', 'food-imports')">PNG</button>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="foodImportsChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart: Agricultural vs Industrial -->
+          <div class="chart-card scroll-reveal">
+            <div class="cc-header">
+              <div>
+                <h3 class="cc-title">Import Categories 2024</h3>
+                <p class="cc-sub">Agricultural vs Industrial vs Energy</p>
+              </div>
+              <div class="cc-actions">
+                <button class="cc-btn" onclick="exportChart('importCatChart', 'import-categories')">PNG</button>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="importCatChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart: Fertilizer Imports -->
+          <div class="chart-card scroll-reveal">
+            <div class="cc-header">
+              <div>
+                <h3 class="cc-title">Fertilizer & Cotton Imports (KT)</h3>
+                <p class="cc-sub">Annual volumes 2015–2024</p>
+              </div>
+              <div class="cc-actions">
+                <button class="cc-btn" onclick="exportChart('fertChart', 'fertilizer-imports')">PNG</button>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="fertChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart: Top Supplier Countries -->
+          <div class="chart-card scroll-reveal wide">
+            <div class="cc-header">
+              <div>
+                <h3 class="cc-title">Top Import Supplier Countries (BNAD)</h3>
+                <p class="cc-sub">Total imports value by origin country — 2024</p>
+              </div>
+              <div class="cc-actions">
+                <button class="cc-btn" onclick="exportChart('supplierChart', 'supplier-countries')">PNG</button>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="supplierChart"></canvas>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===== SUBSIDIES SECTION ===== -->
+      <section id="subsidies" class="dash-section">
+        <div class="section-header scroll-reveal">
+          <span class="section-tag">Government Spending</span>
+          <h2 class="section-title">Subsidies & Compensation Fund</h2>
+        </div>
+
+        <!-- KPI Row -->
+        <div class="kpi-row">
+          <div class="kpi-card scroll-reveal">
+            <span class="kpi-icon">🏛️</span>
+            <span class="kpi-label">Caisse Compensation</span>
+            <span class="kpi-value">17.8B</span>
+            <span class="kpi-sub">MAD total 2024</span>
+          </div>
+          <div class="kpi-card scroll-reveal">
+            <span class="kpi-icon">⚡</span>
+            <span class="kpi-label">Energy Subsidies</span>
+            <span class="kpi-value">8.2B</span>
+            <span class="kpi-sub">MAD allocated 2024</span>
+          </div>
+          <div class="kpi-card scroll-reveal">
+            <span class="kpi-icon">🍞</span>
+            <span class="kpi-label">Food Subsidies</span>
+            <span class="kpi-value">6.4B</span>
+            <span class="kpi-sub">MAD allocated 2024</span>
+          </div>
+          <div class="kpi-card scroll-reveal">
+            <span class="kpi-icon">📉</span>
+            <span class="kpi-label">vs 2022 Peak</span>
+            <span class="kpi-value">-38%</span>
+            <span class="kpi-sub">after reform program</span>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+
+          <!-- Chart: Compensation Fund History -->
+          <div class="chart-card scroll-reveal wide">
+            <div class="cc-header">
+              <div>
+                <h3 class="cc-title">Caisse de Compensation (Billion MAD)</h3>
+                <p class="cc-sub">Total compensation fund expenditure 2010–2024</p>
+              </div>
+              <div class="cc-actions">
+                <button class="cc-btn" onclick="exportChart('compensationChart', 'compensation-fund')">PNG</button>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="compensationChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart: Subsidy Breakdown -->
+          <div class="chart-card scroll-reveal">
+            <div class="cc-header">
+              <div>
+                <h3 class="cc-title">Subsidy Breakdown 2024</h3>
+                <p class="cc-sub">By category allocation</p>
+              </div>
+              <div class="cc-actions">
+                <button class="cc-btn" onclick="exportChart('subsidyBreakChart', 'subsidy-breakdown')">PNG</button>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="subsidyBreakChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart: Budget Trends -->
+          <div class="chart-card scroll-reveal">
+            <div class="cc-header">
+              <div>
+                <h3 class="cc-title">Annual Budget vs Subsidies (BNAD)</h3>
+                <p class="cc-sub">National budget and subsidy ratio 2018–2024</p>
+              </div>
+              <div class="cc-actions">
+                <button class="cc-btn" onclick="exportChart('budgetChart', 'budget-trends')">PNG</button>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="budgetChart"></canvas>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="logo-star">✦</span>
+          <span class="logo-text">Morocco Observatory</span>
+          <p>Open data platform for Morocco's energy and economic data.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigation</h4>
+          <a href="index.html">Home</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="data.html">Data</a>
+          <a href="about.html">About</a>
+        </div>
+        <div class="footer-links">
+          <h4>Data Sources</h4>
+          <a href="https://www.worldbank.org" target="_blank">World Bank</a>
+          <a href="https://www.imf.org" target="_blank">IMF</a>
+          <a href="https://comtradeplus.un.org" target="_blank">UN Comtrade</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Morocco Energy & Imports Observatory. Data for public use.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Tables — Morocco Energy & Imports</title>
+  <meta name="description" content="Searchable and downloadable data tables for Morocco's energy, imports, and subsidies." />
+
+  <link rel="icon" href="assets/icons/favicon.ico" type="image/x-icon" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-data">
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-star">✦</span>
+        <span class="logo-text">المملكة المغربية<br><em>Morocco Observatory</em></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="data.html" class="nav-link active">Data</a>
+        <a href="about.html" class="nav-link">About</a>
+      </nav>
+      <div class="nav-controls">
+        <div class="lang-switcher" id="langSwitcher">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="fr">FR</button>
+          <button class="lang-btn" data-lang="ar">AR</button>
+        </div>
+        <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode">
+          <span class="toggle-icon">◐</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== PAGE HERO ===== -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-tag">Open Data</span>
+      <h1 class="page-hero-title">Data Tables</h1>
+      <p class="page-hero-desc">Search, filter, and download Morocco's energy, imports, and subsidy data. All tables are exportable as CSV.</p>
+    </div>
+  </section>
+
+  <!-- ===== DATA MAIN ===== -->
+  <main class="data-main">
+    <div class="container">
+
+      <!-- TABLE TABS -->
+      <div class="dash-tabs" role="tablist">
+        <button class="dash-tab active" data-target="tbl-energy" role="tab">⚡ Energy Prices</button>
+        <button class="dash-tab" data-target="tbl-imports" role="tab">🌾 Imports</button>
+        <button class="dash-tab" data-target="tbl-subsidies" role="tab">🏛️ Subsidies</button>
+        <button class="dash-tab" data-target="tbl-suppliers" role="tab">🌍 Suppliers</button>
+      </div>
+
+      <!-- ===== ENERGY PRICES TABLE ===== -->
+      <section id="tbl-energy" class="dash-section active">
+        <div class="table-controls">
+          <input type="text" class="tbl-search" id="searchEnergy" placeholder="🔍  Search energy data…" />
+          <select class="dash-select" id="filterEnergyYear">
+            <option value="">All Years</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+            <option value="2021">2021</option>
+            <option value="2020">2020</option>
+            <option value="2019">2019</option>
+            <option value="2018">2018</option>
+          </select>
+          <button class="btn btn-outline btn-sm" onclick="downloadTableCSV('energyTable', 'morocco-energy-prices')">⬇ CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="energyTable">
+            <thead>
+              <tr>
+                <th onclick="sortTable('energyTable',0)" class="sortable">Year ⇅</th>
+                <th onclick="sortTable('energyTable',1)" class="sortable">Product ⇅</th>
+                <th onclick="sortTable('energyTable',2)" class="sortable">Price (MAD) ⇅</th>
+                <th onclick="sortTable('energyTable',3)" class="sortable">Unit ⇅</th>
+                <th onclick="sortTable('energyTable',4)" class="sortable">Volume ('000T) ⇅</th>
+                <th onclick="sortTable('energyTable',5)" class="sortable">Import Cost (BNAD) ⇅</th>
+                <th>Change YoY</th>
+              </tr>
+            </thead>
+            <tbody id="energyTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Sources: Ministère de l'Énergie, ONEE, Caisse de Compensation, World Bank</p>
+      </section>
+
+      <!-- ===== IMPORTS TABLE ===== -->
+      <section id="tbl-imports" class="dash-section">
+        <div class="table-controls">
+          <input type="text" class="tbl-search" id="searchImports" placeholder="🔍  Search imports data…" />
+          <select class="dash-select" id="filterImportCat">
+            <option value="">All Categories</option>
+            <option value="Food">Food</option>
+            <option value="Agricultural">Agricultural</option>
+            <option value="Industrial">Industrial</option>
+          </select>
+          <button class="btn btn-outline btn-sm" onclick="downloadTableCSV('importsTable', 'morocco-imports')">⬇ CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="importsTable">
+            <thead>
+              <tr>
+                <th onclick="sortTable('importsTable',0)" class="sortable">Year ⇅</th>
+                <th onclick="sortTable('importsTable',1)" class="sortable">Commodity ⇅</th>
+                <th onclick="sortTable('importsTable',2)" class="sortable">Category ⇅</th>
+                <th onclick="sortTable('importsTable',3)" class="sortable">Volume (MT) ⇅</th>
+                <th onclick="sortTable('importsTable',4)" class="sortable">Value (BNAD) ⇅</th>
+                <th onclick="sortTable('importsTable',5)" class="sortable">Top Supplier ⇅</th>
+                <th>Change YoY</th>
+              </tr>
+            </thead>
+            <tbody id="importsTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Sources: Office des Changes, UN Comtrade, HCP Morocco</p>
+      </section>
+
+      <!-- ===== SUBSIDIES TABLE ===== -->
+      <section id="tbl-subsidies" class="dash-section">
+        <div class="table-controls">
+          <input type="text" class="tbl-search" id="searchSubsidies" placeholder="🔍  Search subsidies data…" />
+          <button class="btn btn-outline btn-sm" onclick="downloadTableCSV('subsidiesTable', 'morocco-subsidies')">⬇ CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="subsidiesTable">
+            <thead>
+              <tr>
+                <th onclick="sortTable('subsidiesTable',0)" class="sortable">Year ⇅</th>
+                <th onclick="sortTable('subsidiesTable',1)" class="sortable">Program ⇅</th>
+                <th onclick="sortTable('subsidiesTable',2)" class="sortable">Amount (BNAD) ⇅</th>
+                <th onclick="sortTable('subsidiesTable',3)" class="sortable">% of Budget ⇅</th>
+                <th onclick="sortTable('subsidiesTable',4)" class="sortable">Beneficiaries ⇅</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="subsidiesTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Sources: MEF Morocco, Caisse de Compensation, PLF documents</p>
+      </section>
+
+      <!-- ===== SUPPLIERS TABLE ===== -->
+      <section id="tbl-suppliers" class="dash-section">
+        <div class="table-controls">
+          <input type="text" class="tbl-search" id="searchSuppliers" placeholder="🔍  Search by country or product…" />
+          <button class="btn btn-outline btn-sm" onclick="downloadTableCSV('suppliersTable', 'morocco-suppliers')">⬇ CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="suppliersTable">
+            <thead>
+              <tr>
+                <th onclick="sortTable('suppliersTable',0)" class="sortable">Country ⇅</th>
+                <th onclick="sortTable('suppliersTable',1)" class="sortable">Product ⇅</th>
+                <th onclick="sortTable('suppliersTable',2)" class="sortable">Volume (MT) ⇅</th>
+                <th onclick="sortTable('suppliersTable',3)" class="sortable">Value (BNAD) ⇅</th>
+                <th onclick="sortTable('suppliersTable',4)" class="sortable">Share % ⇅</th>
+                <th onclick="sortTable('suppliersTable',5)" class="sortable">Year ⇅</th>
+              </tr>
+            </thead>
+            <tbody id="suppliersTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Sources: Office des Changes, UN Comtrade 2024</p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="logo-star">✦</span>
+          <span class="logo-text">Morocco Observatory</span>
+          <p>Open data platform for Morocco's energy and economic data.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigation</h4>
+          <a href="index.html">Home</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="data.html">Data</a>
+          <a href="about.html">About</a>
+        </div>
+        <div class="footer-links">
+          <h4>Data Sources</h4>
+          <a href="https://www.worldbank.org" target="_blank">World Bank</a>
+          <a href="https://www.imf.org" target="_blank">IMF</a>
+          <a href="https://comtradeplus.un.org" target="_blank">UN Comtrade</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Morocco Energy & Imports Observatory. Data for public use.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // ── Data table init ──
+    document.addEventListener('DOMContentLoaded', () => {
+      populateEnergyTable();
+      populateImportsTable();
+      populateSubsidiesTable();
+      populateSuppliersTable();
+      initTableSearch();
+    });
+
+    function populateEnergyTable() {
+      const tbody = document.getElementById('energyTableBody');
+      const rows = MOROCCO_DATA.energyPricesTable;
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td>${r.year}</td>
+          <td><span class="badge badge-energy">${r.product}</span></td>
+          <td class="mono">${r.price}</td>
+          <td class="light">${r.unit}</td>
+          <td class="mono">${r.volume}</td>
+          <td class="mono">${r.importCost}</td>
+          <td><span class="change ${r.change >= 0 ? 'pos' : 'neg'}">${r.change >= 0 ? '▲' : '▼'} ${Math.abs(r.change)}%</span></td>
+        </tr>`).join('');
+    }
+
+    function populateImportsTable() {
+      const tbody = document.getElementById('importsTableBody');
+      const rows = MOROCCO_DATA.importsTable;
+      tbody.innerHTML = rows.map(r => `
+        <tr data-cat="${r.category}">
+          <td>${r.year}</td>
+          <td><strong>${r.commodity}</strong></td>
+          <td><span class="badge badge-${r.category.toLowerCase()}">${r.category}</span></td>
+          <td class="mono">${r.volume}</td>
+          <td class="mono">${r.value}</td>
+          <td>${r.topSupplier}</td>
+          <td><span class="change ${r.change >= 0 ? 'pos' : 'neg'}">${r.change >= 0 ? '▲' : '▼'} ${Math.abs(r.change)}%</span></td>
+        </tr>`).join('');
+    }
+
+    function populateSubsidiesTable() {
+      const tbody = document.getElementById('subsidiesTableBody');
+      const rows = MOROCCO_DATA.subsidiesTable;
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td>${r.year}</td>
+          <td><strong>${r.program}</strong></td>
+          <td class="mono">${r.amount}</td>
+          <td class="mono">${r.budgetPct}%</td>
+          <td>${r.beneficiaries}</td>
+          <td class="light">${r.notes}</td>
+        </tr>`).join('');
+    }
+
+    function populateSuppliersTable() {
+      const tbody = document.getElementById('suppliersTableBody');
+      const rows = MOROCCO_DATA.suppliersTable;
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.country}</strong></td>
+          <td>${r.product}</td>
+          <td class="mono">${r.volume}</td>
+          <td class="mono">${r.value}</td>
+          <td>
+            <div class="share-bar"><div class="share-fill" style="width:${r.share}%"></div></div>
+            <span class="mono">${r.share}%</span>
+          </td>
+          <td>${r.year}</td>
+        </tr>`).join('');
+    }
+
+    function initTableSearch() {
+      [
+        ['searchEnergy','energyTable'],
+        ['searchImports','importsTable'],
+        ['searchSubsidies','subsidiesTable'],
+        ['searchSuppliers','suppliersTable']
+      ].forEach(([inputId, tableId]) => {
+        const input = document.getElementById(inputId);
+        if (!input) return;
+        input.addEventListener('input', () => filterTable(tableId, input.value));
+      });
+
+      // Category filter for imports
+      const catFilter = document.getElementById('filterImportCat');
+      if (catFilter) {
+        catFilter.addEventListener('change', () => {
+          const val = catFilter.value;
+          document.querySelectorAll('#importsTable tbody tr').forEach(tr => {
+            tr.style.display = (!val || tr.dataset.cat === val) ? '' : 'none';
+          });
+        });
+      }
+    }
+
+    function filterTable(tableId, query) {
+      const q = query.toLowerCase();
+      document.querySelectorAll(`#${tableId} tbody tr`).forEach(tr => {
+        tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    }
+
+    function sortTable(tableId, colIndex) {
+      const table = document.getElementById(tableId);
+      const tbody = table.querySelector('tbody');
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      const asc = table.dataset.sortCol == colIndex && table.dataset.sortDir === 'asc';
+      table.dataset.sortCol = colIndex;
+      table.dataset.sortDir = asc ? 'desc' : 'asc';
+      rows.sort((a, b) => {
+        const aVal = a.cells[colIndex]?.textContent.trim() || '';
+        const bVal = b.cells[colIndex]?.textContent.trim() || '';
+        const aNum = parseFloat(aVal);
+        const bNum = parseFloat(bVal);
+        if (!isNaN(aNum) && !isNaN(bNum)) return asc ? bNum - aNum : aNum - bNum;
+        return asc ? bVal.localeCompare(aVal) : aVal.localeCompare(bVal);
+      });
+      rows.forEach(r => tbody.appendChild(r));
+    }
+
+    function downloadTableCSV(tableId, filename) {
+      const table = document.getElementById(tableId);
+      const rows = Array.from(table.querySelectorAll('tr'));
+      const csv = rows.map(r =>
+        Array.from(r.querySelectorAll('th,td')).map(c => `"${c.textContent.trim().replace(/"/g,'""')}"`).join(',')
+      ).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `${filename}.csv`; a.click();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
